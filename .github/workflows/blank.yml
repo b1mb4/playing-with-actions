@@ -1,0 +1,24 @@
+name: GitHub Actions Task
+run-name: Workflow triggered by ${{ github.actor }}
+
+on:
+  pull_request:
+    types: [opened]
+
+env:
+  GITHUB_ACTIONS: "Custom workflow env value"
+
+jobs:
+  github-task-job:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Display GITHUB_ACTIONS environment variable
+        run: echo "GITHUB_ACTIONS = ${{ env.GITHUB_ACTIONS }}"
+
+      - name: Display branch and repository name
+        run: |
+          echo "Repository: ${{ github.repository }}"
+          echo "Branch: ${{ github.head_ref }}"
+
+      - name: Display triggering event
+        run: echo "Event: ${{ github.event_name }}"
