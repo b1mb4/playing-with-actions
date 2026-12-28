@@ -21,4 +21,5 @@ jobs:
           echo "Branch: ${{ github.head_ref }}"
 
       - name: Display triggering event
-        run: echo "Event: ${{ github.event_name }}"
+        run: |
+          echo "Event: ${{ github.event_name }}"
